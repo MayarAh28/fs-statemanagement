@@ -3,10 +3,11 @@ import Anecdote from "./Anecdote";
 
 const AnecdoteList = () => {
   const anecdotes = useAnecdotes();
+  const sortedAnecdotes = anecdotes.toSorted((a, b) => b.votes - a.votes);
 
   return (
     <>
-      {anecdotes.map((anecdote) => (
+      {sortedAnecdotes.map((anecdote) => (
         <Anecdote anecdote={anecdote} key={anecdote.id} />
       ))}
     </>
