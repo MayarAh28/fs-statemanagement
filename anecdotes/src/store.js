@@ -28,6 +28,10 @@ const useAnecdoteStore = create((set) => ({
             : anecdote
         ),
       })),
+    addAnecdote: (content) =>
+      set((state) => ({
+        anecdotes: state.anecdotes.concat(asObject(content)),
+      })),
   },
 }));
 
