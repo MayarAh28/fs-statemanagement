@@ -1,11 +1,10 @@
-import { useAnecdotes } from "./store"
+import { useAnecdoteActions, useAnecdotes } from "./store"
 
 const App = () => {
   const anecdotes = useAnecdotes()
+  const {vote} = useAnecdoteActions()
 
-  const vote = (id) => {
-    console.log("vote", id)
-  }
+  
 
   return (
     <div>
