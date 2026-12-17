@@ -38,4 +38,14 @@ const vote = async (id, newAnecdote) => {
   return await response.json();
 };
 
-export default { getAll, create, vote };
+const remove = async(id)=>{
+  const response = await fetch(`${baseUrl}/${id}`, {
+    method: "DELETE"
+  })
+
+  if(!response.ok){
+    throw new Error("Failed to delete anecdote")
+  }
+}
+
+export default { getAll, create, vote, remove };
