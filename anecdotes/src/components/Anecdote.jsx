@@ -8,7 +8,7 @@ const Anecdote = ({ anecdote }) => {
   const handleVote = async () => {
     try {
       await vote(anecdote.id);
-      setNotification(`You voted '${anecdote.content}'`);
+      setNotification(`you voted '${anecdote.content}'`);
     } catch (error) {
       setNotification(
         `Failed to vote for '${anecdote.content}', ERROR ${error.message}`
@@ -33,7 +33,7 @@ const Anecdote = ({ anecdote }) => {
       <div>
         has {anecdote.votes}
         <button onClick={handleVote}>vote</button>
-        {anecdote.votes === 0 && <button onClick={handleRemove}>remove</button>}
+        {anecdote.votes === 0 && <button onClick={handleRemove}>delete</button>}
       </div>
     </div>
   );
