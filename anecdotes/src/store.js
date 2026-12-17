@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import anecdoteService from "./services/anecdotes";
 
-const useAnecdoteStore = create((set) => ({
+const useAnecdoteStore = create((set, get) => ({
   anecdotes: [],
   filter: "",
   actions: {
@@ -9,14 +9,16 @@ const useAnecdoteStore = create((set) => ({
       const anecdotes = await anecdoteService.getAll();
       set(() => ({ anecdotes }));
     },
-    vote: (id) =>
+    vote: async (id) => {
+      const anecdote = get().anecdotes.find((a) => a.id === id);
+      const newAnecdote = { ...anecdote, votes: anecdote.votes + 1 };
+      const updatedAnecdote = await anecdoteService.vote(id, newAnecdote);
       set((state) => ({
         anecdotes: state.anecdotes.map((anecdote) =>
-          anecdote.id === id
-            ? { ...anecdote, votes: anecdote.votes + 1 }
-            : anecdote
+          anecdote.id === id ? updatedAnecdote : anecdote
         ),
-      })),
+      }));
+    },
     addAnecdote: async (content) => {
       const newAnecdote = { content, votes: 0 };
       const createdAnecdote = await anecdoteService.create(newAnecdote);
