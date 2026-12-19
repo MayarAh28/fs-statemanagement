@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import useAnecdoteStore, { useAnecdoteActions, useAnecdotes } from "../store";
 import anecdoteService from "../services/anecdotes";
-import { act, renderHook } from "@testing-library/react";
+import AnecdoteList from "../components/AnecdoteList";
+import { act, render, renderHook, screen } from "@testing-library/react";
 vi.mock("../services/anecdotes", () => ({
   default: {
     getAll: vi.fn(),
@@ -29,5 +30,29 @@ describe("useAnecdotesActions", () => {
 
     const { result: anecdotesResult } = renderHook(() => useAnecdotes());
     expect(anecdotesResult.current).toEqual(mockAnecdotes);
+  });
+
+  it("the component displaying anecdotes sorted by votes", async () => {
+    const mockAnecdotes = [
+      { id: 1, content: "first test", votes: 3 },
+      { id: 2, content: "second test", votes: 8 },
+      { id: 3, content: "third test", votes: 1 },
+    ];
+    anecdoteService.getAll.mockResolvedValue(mockAnecdotes);
+
+    const { result } = renderHook(() => useAnecdoteActions());
+
+    await act(async () => {
+      await result.current.initialize();
+    });
+
+    render(<AnecdoteList />);
+
+    const items = screen.getAllByRole("listitem");
+    const texts = items.map((el) => el.textContent ?? "");
+
+    expect(texts[0]).toContain("second test");
+    expect(texts[1]).toContain("first test");
+    expect(texts[2]).toContain("third test");
   });
 });

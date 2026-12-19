@@ -28,14 +28,14 @@ const Anecdote = ({ anecdote }) => {
   };
 
   return (
-    <div>
+    <li>
       <div>{anecdote.content}</div>
       <div>
         has {anecdote.votes}
         <button onClick={handleVote}>vote</button>
         {anecdote.votes === 0 && <button onClick={handleRemove}>delete</button>}
       </div>
-    </div>
+    </li>
   );
 };
 

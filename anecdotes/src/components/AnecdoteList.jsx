@@ -6,11 +6,11 @@ const AnecdoteList = () => {
   const sortedAnecdotes = anecdotes.toSorted((a, b) => b.votes - a.votes);
 
   return (
-    <>
+    <ul>
       {sortedAnecdotes.map((anecdote) => (
         <Anecdote anecdote={anecdote} key={anecdote.id} />
       ))}
-    </>
+    </ul>
   );
 };
 
