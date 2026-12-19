@@ -56,3 +56,26 @@ describe("useAnecdotesActions", () => {
     expect(texts[2]).toContain("third test");
   });
 });
+
+describe("useAnecdotesFilter", () => {
+  const anecdotes = [
+    { id: 1, content: "first test", votes: 3 },
+    { id: 2, content: "second test", votes: 8 },
+    { id: 3, content: "third test", votes: 1 },
+  ];
+
+  beforeEach(() => {
+    useAnecdoteStore.setState({ anecdotes });
+  });
+
+  it("returns all anecdotes if there is no filter", () => {
+    const { result } = renderHook(() => useAnecdotes());
+    expect(result.current).toHaveLength(3);
+  });
+  it("content filter", () => {
+    useAnecdoteStore.setState({ anecdotes, filter: "second" });
+
+    const { result } = renderHook(() => useAnecdotes());
+    expect(result.current).toEqual([anecdotes[1]]);
+  });
+});
