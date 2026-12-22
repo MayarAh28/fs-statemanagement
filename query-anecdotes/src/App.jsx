@@ -3,8 +3,10 @@ import Notification from "./components/Notification";
 import { useAnecdotes } from "./hooks/useAnecdotes";
 
 const App = () => {
+  const { vote } = useAnecdotes();
+
   const handleVote = (anecdote) => {
-    console.log("vote");
+    vote(anecdote);
   };
 
   const { anecdotes, isError, isPending } = useAnecdotes();
