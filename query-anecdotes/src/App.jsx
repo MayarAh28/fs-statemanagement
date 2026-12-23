@@ -5,6 +5,7 @@ import { useAnecdotes } from "./hooks/useAnecdotes";
 const App = () => {
   const { vote } = useAnecdotes();
 
+
   const handleVote = (anecdote) => {
     vote(anecdote);
   };

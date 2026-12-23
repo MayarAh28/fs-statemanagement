@@ -23,17 +23,27 @@
     {
       "content": "Premature optimization is the root of all evil.",
       "id": "25170",
-      "votes": 0
+      "votes": 1
     },
     {
       "content": "Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.",
       "id": "98312",
-      "votes": 0
+      "votes": 2
     },
     {
       "content": "test to add anecdote",
-      "votes": 5,
+      "votes": 9,
       "id": "ea0ed7c0-6990-4765-b884-78098fe8052f"
+    },
+    {
+      "content": "test for create anecdote",
+      "votes": 0,
+      "id": "1af8d1b7-7d07-49bd-92f2-0b85c028f926"
+    },
+    {
+      "content": "test for create one",
+      "votes": 1,
+      "id": "78e51c0a-cc0a-4aaa-8047-028cfbd367af"
     }
   ]
 }
