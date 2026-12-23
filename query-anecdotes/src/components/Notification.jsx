@@ -1,4 +1,4 @@
-import useNotification from "../hooks/useNotifications";
+import useNotification from "../hooks/useNotify";
 
 const Notification = () => {
   const style = {

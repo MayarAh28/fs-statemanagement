@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createAnecdote, getAll, updateAnecdote } from "../requests";
-import useNotification from "./useNotifications";
+import useNotify from "./useNotify";
 
 export const useAnecdotes = () => {
   const queryClient = useQueryClient();
 
-  const { handleSetNotification } = useNotification();
+  const { handleSetNotification } = useNotify();
 
   const result = useQuery({
     queryKey: ["anecdotes"],
