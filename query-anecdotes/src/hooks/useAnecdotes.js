@@ -21,6 +21,9 @@ export const useAnecdotes = () => {
       queryClient.setQueryData(["anecdotes"], anecdotes.concat(newAnecdote));
       handleSetNotification(`anecdote '${newAnecdote.content}' created`);
     },
+    onError: (error) => {
+      handleSetNotification(error.message);
+    },
   });
 
   const updateAnecdoteMutation = useMutation({
